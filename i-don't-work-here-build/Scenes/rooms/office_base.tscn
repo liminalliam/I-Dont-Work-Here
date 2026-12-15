@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://qijwrl6yclcy"]
+
+[ext_resource type="Script" uid="uid://cgoyb63po6ev0" path="res://Scenes/rooms/office_base.gd" id="1_cdu2f"]
+[ext_resource type="MeshLibrary" uid="uid://c3bb0dor03r2i" path="res://Assets/Meshlibs/map-tiles2.0.meshlib" id="1_e18s4"]
+[ext_resource type="MeshLibrary" uid="uid://bn1l2h45jo1op" path="res://Assets/Meshlibs/ceiling-tiles.meshlib" id="3_pcig2"]
+
+[node name="OfficeBase" type="Node3D" unique_id=967575064]
+script = ExtResource("1_cdu2f")
+
+[node name="Ceiling" type="GridMap" parent="." unique_id=956720579]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.4, 0)
+mesh_library = ExtResource("3_pcig2")
+cell_size = Vector3(1, 1, 1)
+cell_center_y = false
+metadata/_editor_floor_ = Vector3(0, 9, 0)
+
+[node name="RoomNavigation" type="NavigationRegion3D" parent="." unique_id=1165606829]
+use_edge_connections = false
+
+[node name="Floors" type="GridMap" parent="RoomNavigation" unique_id=1409769493]
+unique_name_in_owner = true
+mesh_library = ExtResource("1_e18s4")
+cell_size = Vector3(1, 1, 1)
+cell_center_y = false
+collision_mask = 0
+
+[node name="Enemies" type="Node3D" parent="." unique_id=491837597]
+unique_name_in_owner = true
+
+[node name="Doors" type="Node3D" parent="." unique_id=1412996323]
+
+[node name="Traps" type="Node3D" parent="." unique_id=1748033899]

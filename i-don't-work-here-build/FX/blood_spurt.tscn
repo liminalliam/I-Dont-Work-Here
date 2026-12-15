@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://csqutcuaxm3e0"]
+
+[ext_resource type="Script" uid="uid://23bfw5btr6oq" path="res://FX/blood_spurt.gd" id="1_uoddv"]
+
+[sub_resource type="Curve" id="Curve_tdj7g"]
+_data = [Vector2(0.012320325, 0.9954853), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_fv5er"]
+curve = SubResource("Curve_tdj7g")
+
+[sub_resource type="Gradient" id="Gradient_2fnag"]
+colors = PackedColorArray(0.51049757, 3.2488256e-07, 3.85046e-07, 0.827451, 0.58431375, 0.0627451, 0.078431375, 0.84705883)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_n3ofa"]
+gradient = SubResource("Gradient_2fnag")
+
+[sub_resource type="Curve" id="Curve_uoddv"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_fn14h"]
+curve = SubResource("Curve_uoddv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gi3na"]
+particle_flag_align_y = true
+emission_shape = 1
+emission_sphere_radius = 0.3
+spread = 75.0
+initial_velocity_min = 2.0
+initial_velocity_max = 5.0
+gravity = Vector3(0, -7, 0)
+scale_min = 0.5
+scale_curve = SubResource("CurveTexture_fn14h")
+color_ramp = SubResource("GradientTexture1D_n3ofa")
+alpha_curve = SubResource("CurveTexture_fv5er")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eo0rs"]
+transparency = 1
+vertex_color_use_as_albedo = true
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8thxs"]
+material = SubResource("StandardMaterial3D_eo0rs")
+top_radius = 0.05
+bottom_radius = 0.0
+height = 0.3
+radial_segments = 6
+rings = 2
+
+[sub_resource type="Curve" id="Curve_eo0rs"]
+_data = [Vector2(0.0041152313, 0.9886878), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_n3ofa"]
+curve = SubResource("Curve_eo0rs")
+
+[sub_resource type="Curve" id="Curve_2fnag"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5205762, 0.5090498), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_grhf1"]
+curve = SubResource("Curve_2fnag")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fn14h"]
+lifetime_randomness = 0.5
+emission_shape = 1
+emission_sphere_radius = 0.1
+spread = 180.0
+initial_velocity_min = 3.5
+initial_velocity_max = 5.0
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_grhf1")
+alpha_curve = SubResource("CurveTexture_n3ofa")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_snl2i"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.21281695, 0.43290922, 1, 1)
+emission_enabled = true
+emission = Color(0.41644898, 0.2540284, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_8thxs"]
+material = SubResource("StandardMaterial3D_snl2i")
+size = Vector3(0.05, 0.05, 0.05)
+
+[node name="BloodSpurt" type="Node3D" unique_id=1154395389]
+script = ExtResource("1_uoddv")
+
+[node name="Blood" type="GPUParticles3D" parent="." unique_id=871578551]
+unique_name_in_owner = true
+emitting = false
+amount = 20
+lifetime = 1.5
+one_shot = true
+explosiveness = 0.8
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_gi3na")
+draw_pass_1 = SubResource("CylinderMesh_8thxs")
+
+[node name="Sparks" type="GPUParticles3D" parent="." unique_id=1129485315]
+unique_name_in_owner = true
+emitting = false
+amount = 60
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+randomness = 0.5
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_fn14h")
+draw_pass_1 = SubResource("BoxMesh_8thxs")

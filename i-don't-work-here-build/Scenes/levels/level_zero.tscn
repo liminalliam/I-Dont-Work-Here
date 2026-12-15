@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c52je7py8gltp"]
+
+[ext_resource type="Script" uid="uid://bjcym3owvic4h" path="res://Scenes/levels/level_zero.gd" id="1_eb2ms"]
+
+[node name="LevelZero" type="Node3D" unique_id=1811739559]
+script = ExtResource("1_eb2ms")
+
+[node name="Rooms" type="Node3D" parent="." unique_id=1520604436]
+
+[node name="Player Spawn" type="Node3D" parent="." unique_id=526246716]
+unique_name_in_owner = true

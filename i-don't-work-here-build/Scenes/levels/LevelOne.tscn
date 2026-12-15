@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cn07r8boep16i"]
+
+[ext_resource type="PackedScene" uid="uid://c52je7py8gltp" path="res://Scenes/levels/level_zero.tscn" id="1_cx3j0"]
+[ext_resource type="PackedScene" uid="uid://b7i81byyov0ab" path="res://Scenes/rooms/Level1Opening.tscn" id="2_87lwp"]
+[ext_resource type="PackedScene" uid="uid://qm8o7yg0u2uh" path="res://Scenes/rooms/FirstMazeRoomLvl1.tscn" id="3_b0via"]
+[ext_resource type="PackedScene" uid="uid://2nwecjief62h" path="res://Scenes/Equipment/pickable_item.tscn" id="4_b0via"]
+[ext_resource type="PackedScene" uid="uid://cxmorjb7w42fj" path="res://Scenes/rooms/2ndBigRoom.tscn" id="4_hoicd"]
+[ext_resource type="Resource" uid="uid://dockh0d72bhi1" path="res://Data/Weapons/PenSaber.tres" id="5_b0via"]
+[ext_resource type="Resource" uid="uid://dvu3fubjc0a28" path="res://Data/Weapons/RulerChopper.tres" id="5_no7sk"]
+[ext_resource type="Resource" uid="uid://dnlia5rcaityg" path="res://Data/Shields/briefcase.tres" id="8_hoicd"]
+
+[node name="LevelOne" unique_id=1811739559 instance=ExtResource("1_cx3j0")]
+
+[node name="Opening Room" parent="Rooms" parent_id_path=PackedInt32Array(1520604436) index="0" unique_id=967575064 instance=ExtResource("2_87lwp")]
+
+[node name="OfficeBase" parent="Rooms/Opening Room" index="1" unique_id=17030915 instance=ExtResource("3_b0via")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.015234, 0, -39.96041)
+
+[node name="SecondBigRoom" parent="Rooms" parent_id_path=PackedInt32Array(1520604436) index="1" unique_id=713560557 instance=ExtResource("4_hoicd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.954693, 0, -95.90179)
+
+[node name="Player Spawn" parent="." index="1" unique_id=526246716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4491348)
+
+[node name="PickableItem" parent="." index="2" unique_id=2107891694 instance=ExtResource("4_b0via")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.270885)
+weapon_data = ExtResource("5_no7sk")
+
+[node name="PickableItem2" parent="." index="3" unique_id=1947433983 instance=ExtResource("4_b0via")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -5.2708855)
+weapon_data = ExtResource("5_b0via")
+
+[node name="PickableItem3" parent="." index="4" unique_id=423866923 instance=ExtResource("4_b0via")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6939793, 0.3610611, 1.4491348)
+shield_data = ExtResource("8_hoicd")

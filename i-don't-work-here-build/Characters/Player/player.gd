@@ -1,0 +1,106 @@
+class_name Player
+extends CharacterBody3D
+
+const MAX_ANGLE_LOOK_UP := deg_to_rad(70)
+const MAX_ANGLE_LOOK_DOWN := deg_to_rad(-70) 
+
+@export var acceleration: float
+@export var jump_force: float
+@export var gravity: float
+@export var mouse_sensitivity: float
+@export var walk_speed: float
+@export var run_speed: float
+
+@onready var animation_player: AnimationPlayer = $SamCharacterIDontWorkHereblend/AnimationPlayer
+@onready var camera: Camera3D = %PlayerCamera
+@onready var select_ray_cast: RayCast3D = %SelectRayCast
+@onready var equipment: EquipmentComponent = %EquipmentComponent
+@onready var weapon_reach_raycast: RayCast3D = %WeaponReachRaycast
+@onready var health: HealthComponent = %HealthComponent
+@onready var kick_raycast: RayCast3D = %KickRaycast
+
+enum State {MOVING, PICKING_UP, THROWING, SLASHING, KICKING, BLOCKING}
+
+var current_pickable_focused_item : PickableItem = null
+var input_dir:= Vector2.ZERO
+var state: State
+var state_node: PlayerState
+
+func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED )
+	GameState.register_player(self)
+	switch_state(State.MOVING)
+
+func _process(_delta: float) -> void:
+	input_dir = Input.get_vector("strafe_left", "strafe_right", "backward", "forward")
+
+	#if Input.is_action_just_pressed("kick"):
+		#GameEvents.player_hurt.emit(self)
+#THIS CODE IS TEMPORARY HERE TO TEST HURT INDICATOR
+func _physics_process(delta: float) -> void:
+	check_jump_input()
+	process_gravity()
+	move_and_slide()
+	check_for_selection()
+	
+func process_movement(delta: float) -> void:
+	var input_3d_space := Vector3(input_dir.x, 0, -input_dir.y)
+	var target_speed := run_speed if Input.is_action_pressed("running") else walk_speed
+	var desired_velocity := transform.basis * input_3d_space * target_speed
+	if input_3d_space == Vector3.ZERO:
+		velocity.x = move_toward(velocity.x, 0, acceleration * delta)
+		velocity.z = move_toward(velocity.z, 0, acceleration * delta)
+	else:
+		velocity.x = move_toward(velocity.x, desired_velocity.x, acceleration * delta)
+		velocity.z = move_toward(velocity.z, desired_velocity.z, acceleration * delta)
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		rotate_y(-event.relative.x * mouse_sensitivity) # One Unit => 180 degrees
+		camera.rotate_x(-event.relative.y * mouse_sensitivity)
+		camera.rotation.x = clampf(camera.rotation.x, MAX_ANGLE_LOOK_DOWN, MAX_ANGLE_LOOK_UP)
+# jump function is pretty intense but honestly this feels a little high octane
+func switch_state(new_state: State) -> void:
+	if state_node != null:
+		state_node.queue_free()
+	var state_map := {
+		State.MOVING : PlayerStateMoving,
+		State.PICKING_UP : PlayerStatePickingUp,
+		State.THROWING : PlayerStateThrowing,
+		State.SLASHING : PlayerStateSlashing,
+		State.KICKING : PlayerStateKicking,
+		State.BLOCKING : PlayerStateBlocking,
+	}
+	state_node = state_map[new_state].new(self) as PlayerState
+	state_node.transition_requested.connect(switch_state)
+	state_node.name = "State: " + State.keys()[new_state]
+	state = new_state
+	add_child(state_node)
+
+func check_jump_input() -> void:
+	if is_on_floor() and Input.is_action_just_pressed("jump"):
+		velocity.y = jump_force
+
+func process_gravity() -> void:
+	if not is_on_floor():
+		velocity.y -= gravity
+
+func check_for_selection() -> void:
+	var target_node: Node = null
+	if select_ray_cast.is_colliding():
+		var collider := select_ray_cast.get_collider()
+		if collider is PickableItem:
+			target_node = collider 
+		if target_node != current_pickable_focused_item:
+			if current_pickable_focused_item:
+				current_pickable_focused_item.unhighlight()
+			current_pickable_focused_item = target_node
+			if current_pickable_focused_item is PickableItem:
+				current_pickable_focused_item.highlight()
+			
+func can_pickup_object() -> bool:
+	return current_pickable_focused_item != null 
+	
+func take_coffee_damage() -> void:
+	print("ouch")

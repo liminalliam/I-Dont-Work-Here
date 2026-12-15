@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c12k2yggo2xs6"]
+
+[ext_resource type="MeshLibrary" uid="uid://cen03ewirkb8t" path="res://Assets/Meshlibs/map-titles.meshlib" id="1_iakil"]
+[ext_resource type="Script" uid="uid://be7r4j330kdiy" path="res://Scenes/rooms/base_room.gd" id="1_pycwn"]
+[ext_resource type="MeshLibrary" uid="uid://bn1l2h45jo1op" path="res://Assets/Meshlibs/ceiling-tiles.meshlib" id="3_tc8sc"]
+
+[node name="BaseRoom" type="Node3D" unique_id=1247724543]
+script = ExtResource("1_pycwn")
+
+[node name="Floors" type="GridMap" parent="." unique_id=1941582329]
+unique_name_in_owner = true
+mesh_library = ExtResource("1_iakil")
+cell_size = Vector3(1, 1, 1)
+cell_center_y = false
+
+[node name="Ceilings" type="GridMap" parent="." unique_id=974826285]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.4, 0)
+mesh_library = ExtResource("3_tc8sc")
+cell_size = Vector3(1, 1, 1)
+cell_center_y = false
+metadata/_editor_floor_ = Vector3(0, 6, 0)

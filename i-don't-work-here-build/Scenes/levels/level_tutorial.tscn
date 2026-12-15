@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://y6oq0n7i1drg"]
+
+[ext_resource type="PackedScene" uid="uid://c52je7py8gltp" path="res://Scenes/levels/level_zero.tscn" id="1_oe6pn"]
+[ext_resource type="PackedScene" uid="uid://l33ybybo61xv" path="res://Scenes/rooms/entrance.tscn" id="2_0q4gc"]
+[ext_resource type="PackedScene" uid="uid://d1xe1bvjlr65" path="res://Scenes/rooms/foyer.tscn" id="3_btpuk"]
+[ext_resource type="MeshLibrary" uid="uid://cen03ewirkb8t" path="res://Assets/Meshlibs/map-titles.meshlib" id="4_0q4gc"]
+
+[node name="LevelTutorial" unique_id=1811739559 instance=ExtResource("1_oe6pn")]
+
+[node name="Entrance" parent="Rooms" parent_id_path=PackedInt32Array(1520604436) index="0" unique_id=1247724543 instance=ExtResource("2_0q4gc")]
+
+[node name="Foyer" parent="Rooms" parent_id_path=PackedInt32Array(1520604436) index="1" unique_id=2048039170 instance=ExtResource("3_btpuk")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 30.969715, 0, 4.049937)
+
+[node name="Hallways" type="Node3D" parent="Rooms" parent_id_path=PackedInt32Array(1520604436) index="2" unique_id=765484131]
+
+[node name="Floors" type="GridMap" parent="Rooms/Hallways" index="0" unique_id=915326350]
+mesh_library = ExtResource("4_0q4gc")
+cell_size = Vector3(1, 1, 1)
+cell_center_y = false
+data = {
+"cells": PackedInt32Array(20, 1, 1441793, 20, 3, 1048577)
+}
+
+[node name="Player Spawn" parent="." index="1" unique_id=526246716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9808598, 0, -9.158991)

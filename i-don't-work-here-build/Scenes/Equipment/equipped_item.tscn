@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bmx4upe3bqxlg"]
+
+[ext_resource type="Script" uid="uid://tn14sey2u867" path="res://Scenes/Equipment/equipped_item.gd" id="1_llbr8"]
+[ext_resource type="Resource" uid="uid://dockh0d72bhi1" path="res://Data/Weapons/PenSaber.tres" id="2_d4p4j"]
+
+[node name="EquippedItem" type="Node3D" unique_id=1993820706]
+script = ExtResource("1_llbr8")
+weapon_data = ExtResource("2_d4p4j")

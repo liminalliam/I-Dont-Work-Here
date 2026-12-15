@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cxh42q6ys4rkx"]
+
+[ext_resource type="Script" uid="uid://xjscchvlvblu" path="res://Characters/Player/components/equipment_component.gd" id="1_uvtua"]
+
+[node name="EquipmentComponent" type="Node3D" unique_id=1094274555]
+script = ExtResource("1_uvtua")

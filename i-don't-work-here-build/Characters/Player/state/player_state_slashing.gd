@@ -1,0 +1,28 @@
+class_name PlayerStateSlashing
+extends PlayerState
+
+const TIME_EMIT_DAMAGE := 230
+
+var has_emitted_damage := false
+var time_start_slash := Time.get_ticks_msec()
+
+func _ready() -> void:
+	player.animation_player.play("SlashMotion")
+	player.animation_player.animation_finished.connect(on_animation_finished)
+	
+	
+func _process(_delta: float) -> void:
+	var time_elapsed := Time.get_ticks_msec() - time_start_slash
+	if not has_emitted_damage and time_elapsed > TIME_EMIT_DAMAGE:
+		has_emitted_damage = true
+		if player.weapon_reach_raycast.is_colliding():
+			var enemy := player.weapon_reach_raycast.get_collider() as CorpoDrone
+			if enemy != null:
+				var damage := player.equipment.weapon_data.get_damage_dealt()
+				enemy.try_receive_hit(player, damage)
+
+func _physics_process(delta: float) -> void:
+	player.process_movement(delta)
+
+func on_animation_finished(_anim_name: String) -> void:
+	transition_state(Player.State.MOVING)

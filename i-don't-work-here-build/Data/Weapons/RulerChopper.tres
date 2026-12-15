@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://dvu3fubjc0a28"]
+
+[ext_resource type="Script" uid="uid://ipkm6vgqg1wv" path="res://Data/weapon_data.gd" id="1_1nv73"]
+[ext_resource type="PackedScene" uid="uid://xj2yjwt4rnuy" path="res://Assets/Meshes/Weapons/RulerChopper.glb" id="1_lw720"]
+
+[resource]
+script = ExtResource("1_1nv73")
+name = "RulerChopper"
+condition = 25
+max_condition = 25
+damage_min = 4
+damage_max = 5
+impale_local_translation = Vector3(0, 0, 0.7)
+impale_local_rotation = 0.2
+reach = 6.0
+throw_rotation_speed = 40.0
+throw_movement_speed = 10.0
+glb_mesh = ExtResource("1_lw720")
+metadata/_custom_type_script = "uid://ipkm6vgqg1wv"

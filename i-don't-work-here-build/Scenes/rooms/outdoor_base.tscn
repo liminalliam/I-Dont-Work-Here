@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://duv5vjfkte1f7"]
+
+[ext_resource type="MeshLibrary" uid="uid://djrx5ksk2fvht" path="res://Assets/Meshlibs/outdoor-map-tiles.meshlib" id="1_m7saa"]
+
+[node name="OutdoorBase" type="Node3D" unique_id=1128422739]
+
+[node name="Floors" type="GridMap" parent="." unique_id=619209400]
+mesh_library = ExtResource("1_m7saa")

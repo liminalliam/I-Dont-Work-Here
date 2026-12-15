@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://2nwecjief62h"]
+
+[ext_resource type="Script" uid="uid://dcor3admuj8gf" path="res://Scenes/Equipment/pickable_item.gd" id="1_h2waj"]
+
+[node name="PickableItem" type="Area3D" unique_id=2107891694]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_h2waj")
+
+[node name="CollisionShape" type="CollisionShape3D" parent="." unique_id=1060594107]
+unique_name_in_owner = true
+debug_color = Color(0.8299729, 0.39207318, 0.09846146, 0.41960785)

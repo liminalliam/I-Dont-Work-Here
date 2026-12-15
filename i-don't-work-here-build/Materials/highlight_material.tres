@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://6e7cri0nqvh1"]
+
+[ext_resource type="Texture2D" uid="uid://cpa0tpchge6oo" path="res://Assets/Meshes/Weapons/PenSaber_I Don't Work Here Texture Palette.png" id="1_v1m5g"]
+
+[resource]
+albedo_color = Color(1, 0.4, 1, 1)
+albedo_texture = ExtResource("1_v1m5g")
+texture_filter = 0

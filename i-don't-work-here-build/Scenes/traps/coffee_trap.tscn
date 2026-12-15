@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://caner1d765qom"]
+
+[ext_resource type="Script" uid="uid://cwtb5ist61avv" path="res://Scenes/traps/coffee_trap.gd" id="1_08inn"]
+[ext_resource type="Shader" uid="uid://dfjanlwvklqru" path="res://Shaders/liquid.gdshader" id="2_08inn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_08inn"]
+render_priority = 0
+shader = ExtResource("2_08inn")
+
+[sub_resource type="QuadMesh" id="QuadMesh_8thxs"]
+material = SubResource("ShaderMaterial_08inn")
+subdivide_width = 16
+subdivide_depth = 16
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8thxs"]
+
+[node name="CoffeeTrap" type="Node3D" unique_id=1314543585]
+script = ExtResource("1_08inn")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1350208522]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.5, -0.18, 0.5)
+mesh = SubResource("QuadMesh_8thxs")
+
+[node name="BodyDetectionArea" type="Area3D" parent="." unique_id=428379982]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0.5)
+collision_layer = 0
+collision_mask = 6
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BodyDetectionArea" unique_id=1546350572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7693603, 0)
+shape = SubResource("BoxShape3D_8thxs")

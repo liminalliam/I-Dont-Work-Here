@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ShieldData" format=3 uid="uid://dnlia5rcaityg"]
+
+[ext_resource type="PackedScene" uid="uid://b3avmsxtveuh3" path="res://Assets/Meshes/Shields/BriefCase.glb" id="1_sx7h0"]
+[ext_resource type="Script" uid="uid://245sq37vt6kf" path="res://Data/shield_data.gd" id="1_t3tcp"]
+
+[resource]
+script = ExtResource("1_t3tcp")
+name = "BriefCase"
+condition = 20
+max_condition = 20
+glb_mesh = ExtResource("1_sx7h0")
+metadata/_custom_type_script = "uid://245sq37vt6kf"
