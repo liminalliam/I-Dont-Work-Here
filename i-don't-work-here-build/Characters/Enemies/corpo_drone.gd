@@ -88,9 +88,15 @@ func try_receive_kicks(source_player: Player) -> void:
 	var hit_direction := source_player.global_position.direction_to(global_position)
 	var data := EnemyStateData.new().set_impact_direction(hit_direction)
 	if state_node.can_get_stunned() or equipment.has_shield():
+		if state == State.STUNNED:
+			data.set_knockback_force(3.5)
 		switch_state(State.STUNNED, data)
 	else:
 		switch_state(State.BLOCKING, data)
+
+func try_stun() -> void:
+	if state_node.can_get_stunned():
+		switch_state(State.STUNNED)
 
 func process_movement(delta: float, desired_velocity: Vector3 = Vector3.ZERO) -> void:
 	process_gravity(delta)

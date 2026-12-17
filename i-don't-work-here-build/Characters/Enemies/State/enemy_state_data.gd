@@ -5,6 +5,7 @@ var impact_direction: Vector3
 var impulse: Vector3
 var thrown_item: ThrownItem
 var thrown_item_basis: Basis
+var knockback_force: float
 
 func set_thrown_item(source: ThrownItem) -> EnemyStateData:
 	thrown_item = source
@@ -24,4 +25,8 @@ func set_damage(dmg: int) -> EnemyStateData:
 
 func set_impact_direction(direction: Vector3) -> EnemyStateData:
 	impact_direction = direction
+	return self
+
+func set_knockback_force(force: float) -> EnemyStateData:
+	knockback_force = force
 	return self
